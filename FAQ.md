@@ -1,10 +1,10 @@
 ## Basic questions
-### How to capture logs?
+### 1. How to capture logs?
 1. Connect Android device to PC 
 2. Capture logs:
 adb logcat -v time > 1.txt
 
-### What are low latency settings?  
+### 2. What are low latency settings?  
 
     conf.setDecodingType( 0 );  - uncheck “Video decoding acceleration”
     conf.setSynchroEnable( 0 ); - uncheck “A/V sync”
@@ -14,7 +14,7 @@ adb logcat -v time > 1.txt
     conf.setConnectionDetectionTime( 1000 );  - “ProbeTime”
     conf.setConnectionBufferingTime( 0 ); - “Buffering on start”, this is not available in UI of Network Player (Low Latency).
 
-### How to minimize the package size?
+### 3. How to minimize the package size?
 Minimal package size is 10 Mbytes for 4 platfroms: armeabi, armeabi-v7a, armeabi-v7a-noneon, x86
 
 There can be various configurations:
@@ -30,8 +30,17 @@ Protocols: rtsp,http,srtp,udp,rtp,tcp,sdp
 Decoders: All audio decoders  
 Network protocols: All network protocols  
 
+### 4. SDK crashes with arm64-v8a platform
+Add following in build.gradle script:
+
+    productFlavors {
+    armv7_armeabi_x86 {
+    ndk
+    { abiFilter "armeabi-v7a" abiFilter "armeabi" abiFilter "x86" }
+    }
+
 ## Zoom & Move
-### How to move picture 10% to the left or right?
+### 1. How to move picture 10% to the left or right?
 
 For example video resolution is 1920x1080, View size is 1280x720. 
 
@@ -56,11 +65,11 @@ Picture is moved on top and only part of the picture is presented.
     setAspectRatioMoveModeY(40); 
     player.getConfig().setAspectRatioZoomModePercent(100);
 
-### How to reset the original view?
+### 2. How to reset the original view?
     player.getConfig().setAspectRatioMode(1);
     UpdateView();
 
-### How to scale picture in the center of the screen and 25% from original size. (100)
+### 3. How to scale picture in the center of the screen and 25% from original size. (100)
     player.getConfig().setAspectRatioMoveModeX(50); // 50% center of the screen
     player.getConfig().setAspectRatioMoveModeY(50); // 50% center of the screen
     player.getConfig().setAspectRatioZoomModePercent(25);// 100% is original size of output video. 
